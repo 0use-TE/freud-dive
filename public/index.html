@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潜入水面之下</title>
+<meta name="claude:search" content="一个像潜水一样往下读的弗洛伊德精神分析网站：先讲冰山、本我自我超我、防御机制、强迫性重复与修通、移情；再用一张人生水深图，把一个人从农村小学、镇上、县城初中到衡水模式高中的经历逐段解读；用 C# 代码重构的互动改写童年被植入的信念；最后上浮到黎明，附着陆、呼吸、写信、存档点和求助资源。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="motes" aria-hidden="true"></canvas>
+<div class="gauge" id="gauge" aria-hidden="true">
+  <span class="gt">水深</span>
+  <div class="trk" id="trk"><div class="mk" id="gMk" style="top:0"><b id="gD">0 m</b></div></div>
+  <span class="gz" id="gZ">水面</span>
+</div>
+<div class="topbar" id="topbar" aria-hidden="true"><span>水深 <b id="tbD">0 m</b></span><span id="tbZ">水面</span><i id="tbP"></i></div>
+<button class="back" id="backBtn">↓ 回到你的故事</button>
+
+<header class="hero" id="top" data-depth="0" data-zone="水面">
+  <div class="hero-text">
+    <h1>潜入水面之下</h1>
+    <p class="lede">一份写给你的弗洛伊德精神分析入门。先读懂理论，再用它看看你从农村教室一路走到今天的故事，最后一起浮回水面。</p>
+    <a class="dive" href="#freud">开始下潜 <span>↓</span></a>
+  </div>
+  <div id="bergFig"><svg id="berg" role="img" aria-label="冰山图：露出水面的是意识，水面下浅处是前意识，深处是无意识"></svg></div>
+  <div class="card-wrap">
+    <div class="lc" aria-live="polite">
+      <div class="seg"><button id="mTopo" aria-pressed="true">意识的三层</button><button id="mStruct" aria-pressed="false">人格的三部分</button></div>
+      <h3 id="lcTitle">无意识</h3>
+      <p id="lcText"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="route"><div>
+  <a class="p" href="#freud">理论</a><a href="#freud">弗洛伊德</a><a href="#mind">心灵结构</a><a href="#defense">防御机制</a><a href="#repeat">重复与修通</a><a href="#transfer">移情与认同</a><a class="p" href="#you">结合你</a><a href="#life">潜水日志</a><a href="#code">重构</a><a class="p" href="#heal">上浮</a><a href="#help">求助与阅读</a>
+</div></nav>
+
+<!-- ============ 第一部分 理论 ============ -->
+<section class="band dk" id="freud" data-depth="20" data-zone="弗洛伊德" style="--a:var(--s0);--b:var(--s1)"><div class="wrap">
+  <div class="part"><b>理论</b><span>第一部分：水面下有什么</span></div>
+  <div class="two">
+    <div>
+      <h2>维也纳，一张躺椅</h2>
+      <p>西格蒙德·弗洛伊德（1856–1939）是奥地利的神经科医生。19 世纪末，他在维也纳行医时发现，很多病人的痛苦查不出身体原因，却和他们自己也说不清的记忆、情感紧紧连在一起。</p>
+      <p>他请病人躺在铺着波斯地毯的躺椅上，自己坐在病人身后，让对方想到什么就说什么。这种“谈话治疗”，就是今天心理咨询的源头。</p>
+      <div class="methods">
+        <div><b>自由联想</b>不挑选、不修饰地说，看似随意的话里藏着线索。</div>
+        <div><b>梦的解析</b>他称梦是通往无意识的“康庄大道”。</div>
+        <div><b>移情</b>把对过去的人的感受，投到眼前的人身上。</div>
+        <div><b>修通</b>一次次回到同一个主题，直到它松动。</div>
+      </div>
+    </div>
+    <div>
+      <div class="port"><svg viewBox="0 0 480 340" role="img" aria-label="舷窗里的弗洛伊德诊室：铺着地毯的躺椅、绿色扶手椅和亮着的台灯">
+        <defs>
+          <clipPath id="pc"><circle cx="240" cy="170" r="142"/></clipPath>
+          <pattern id="rug" width="20" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="#8e2f26"/><path d="M10 1L18 7L10 13L2 7Z" fill="#d49a5a"/><path d="M10 4L14 7L10 10L6 7Z" fill="#26375a"/></pattern>
+          <radialGradient id="lampg"><stop offset="0" stop-color="#ffd7a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffd7a0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g clip-path="url(#pc)">
+          <rect x="80" y="20" width="320" height="300" fill="#4b352f"/>
+          <rect x="80" y="246" width="320" height="80" fill="#2d211e"/>
+          <rect x="196" y="74" width="112" height="120" fill="#2a1e1a"/>
+          <g fill="#6d4c3d"><rect x="196" y="112" width="112" height="4"/><rect x="196" y="152" width="112" height="4"/></g>
+          <g><rect x="202" y="92" width="8" height="20" fill="#8e2f26"/><rect x="212" y="88" width="7" height="24" fill="#26375a"/><rect x="221" y="94" width="9" height="18" fill="#a6784a"/><rect x="250" y="90" width="8" height="22" fill="#3f5a45"/><rect x="260" y="96" width="6" height="16" fill="#8e2f26"/><rect x="204" y="132" width="9" height="20" fill="#a6784a"/><rect x="216" y="128" width="7" height="24" fill="#3f5a45"/><rect x="276" y="130" width="10" height="22" fill="#26375a"/></g>
+          <g fill="#c9a66b"><circle cx="212" cy="62" r="5"/><rect x="208" y="66" width="8" height="8"/><path d="M236 74l6-22 6 22z"/><circle cx="268" cy="60" r="4"/><rect x="264" y="63" width="8" height="11"/><rect x="290" y="56" width="6" height="18"/><circle cx="242" cy="140" r="5"/><rect x="238" y="144" width="8" height="8"/><path d="M290 112l5-14 5 14z"/></g>
+          <circle class="lamp" cx="356" cy="118" r="92" fill="url(#lampg)"/>
+          <path d="M356 122V246" stroke="#2a1e1a" stroke-width="4"/>
+          <path d="M338 122h36l-8-22h-20z" fill="#d9a066"/>
+          <ellipse cx="356" cy="248" rx="16" ry="4" fill="#1d1513"/>
+          <rect x="104" y="160" width="58" height="62" rx="12" fill="#3f5a45"/>
+          <rect x="98" y="200" width="70" height="30" rx="8" fill="#4b6a52"/>
+          <rect x="104" y="230" width="6" height="16" fill="#1d1513"/><rect x="156" y="230" width="6" height="16" fill="#1d1513"/>
+          <path d="M168 214L176 178Q180 166 192 170L206 206Z" fill="#5a2622"/>
+          <rect x="170" y="206" width="186" height="30" rx="6" fill="#5a2622"/>
+          <rect x="176" y="198" width="176" height="20" rx="4" fill="url(#rug)"/>
+          <rect x="184" y="218" width="160" height="26" fill="url(#rug)"/>
+          <path d="M184 245h160" stroke="#d49a5a" stroke-width="3" stroke-dasharray="2 3"/>
+          <ellipse cx="194" cy="188" rx="20" ry="10" fill="#e8d9c0" transform="rotate(-25 194 188)"/>
+          <ellipse cx="216" cy="197" rx="16" ry="8" fill="#d8c6a8"/>
+          <rect x="178" y="236" width="6" height="10" fill="#1d1513"/><rect x="342" y="236" width="6" height="10" fill="#1d1513"/>
+          <path d="M120 262h250l26 44H94z" fill="url(#rug)" opacity=".85"/>
+          <circle cx="240" cy="170" r="142" fill="none" stroke="#0b2236" stroke-width="44" opacity=".35"/>
+        </g>
+        <circle cx="240" cy="170" r="150" fill="none" stroke="#b8925a" stroke-width="18"/>
+        <circle cx="240" cy="170" r="141" fill="none" stroke="#7b5e34" stroke-width="2"/>
+        <circle cx="240" cy="170" r="159" fill="none" stroke="#e0c08a" stroke-width="2" opacity=".6"/>
+        <g fill="#e0c08a"><circle cx="390" cy="170" r="3.5"/><circle cx="369.9" cy="245" r="3.5"/><circle cx="315" cy="299.9" r="3.5"/><circle cx="240" cy="320" r="3.5"/><circle cx="165" cy="299.9" r="3.5"/><circle cx="110.1" cy="245" r="3.5"/><circle cx="90" cy="170" r="3.5"/><circle cx="110.1" cy="95" r="3.5"/><circle cx="165" cy="40.1" r="3.5"/><circle cx="240" cy="20" r="3.5"/><circle cx="315" cy="40.1" r="3.5"/><circle cx="369.9" cy="95" r="3.5"/></g>
+        <path d="M148 92Q186 52 246 44" stroke="#fff" stroke-opacity=".22" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </svg></div>
+      <p class="cap">舷窗里：维也纳伯格巷 19 号的诊室（示意）。病人躺在躺椅上，弗洛伊德坐在床头后的绿色扶手椅里，病人看不到他。</p>
+    </div>
+  </div>
+  <ol class="tl">
+    <li><b>1856</b>生于摩拉维亚的弗赖堡，幼年迁居维也纳</li>
+    <li><b>1885</b>赴巴黎跟随沙可研究癔症</li>
+    <li><b>1895</b>与布洛伊尔合著《癔症研究》</li>
+    <li><b>1900</b>出版《梦的解析》</li>
+    <li><b>1914</b>《回忆、重复与修通》</li>
+    <li><b>1920</b>《超越快乐原则》</li>
+    <li><b>1923</b>《自我与本我》</li>
+    <li><b>1938</b>纳粹吞并奥地利，流亡伦敦，次年去世</li>
+  </ol>
+</div></section>
+
+<section class="band dk" id="mind" data-depth="45" data-zone="心灵结构" style="--a:var(--s1);--b:var(--s2)"><div class="wrap">
+  <div class="two" style="align-items:start">
+    <div>
+      <h2>心灵的两张地图</h2>
+      <p>第一张是开头那座冰山：露出水面的<b>意识</b>，水面下一提就能想起的<b>前意识</b>，以及沉在深处、自己意识不到的<b>无意识</b>。</p>
+      <p>第二张出现在 1923 年的《自我与本我》里，他把人格分成三个角色：</p>
+      <ul class="three">
+        <li><b>本我</b>原始的冲动，只想要“痛快”：疼了就逃，被打就想还手。</li>
+        <li><b>超我</b>从父母、老师那里吸收来的规则和良心，会表扬，更会责备。</li>
+        <li><b>自我</b>夹在中间的协调者，要在冲动、规矩和现实之间找路。</li>
+      </ul>
+      <button class="btn" id="toBerg">在冰山上看看这三部分 ↑</button>
+    </div>
+    <div style="padding-top:8px">
+      <p class="quote">Wo Es war, soll Ich werden.</p>
+      <p class="lead">“本我所在之处，自我必将到达。”</p>
+      <p class="mute small">弗洛伊德，《精神分析新论》，1933。意思是：把那些在暗处推着你走的东西，慢慢变成你能看见、能选择的东西。这也是整个精神分析的目标。</p>
+      <p class="mute">他还打过一个比方：自我和本我像骑手和马，马有力气，骑手得决定方向。</p>
+    </div>
+  </div>
+  <div class="council panel">
+    <h3>内心会议室：三个声音同时在说话</h3>
+    <p class="mute" style="margin:0">选一个场景，听听本我、超我和自我各说什么。</p>
+    <div class="row" id="scn" style="margin-top:14px"></div>
+    <div class="trio">
+      <div class="who" data-w="id"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8C70 28 100 38 100 72C100 97 82 112 60 112C38 112 20 97 20 72C20 50 36 44 42 26C48 38 54 34 60 8Z" fill="#ff7a59"/><path d="M60 8C70 28 100 38 100 72C100 97 82 112 60 112C78 100 86 84 82 64C78 44 66 34 60 8Z" fill="#e2573a"/><circle cx="46" cy="68" r="9" fill="#fff"/><circle cx="74" cy="68" r="9" fill="#fff"/><circle cx="48" cy="70" r="4.5" fill="#11304a"/><circle cx="72" cy="70" r="4.5" fill="#11304a"/><path d="M37 55l14 6M83 55l-14 6" stroke="#11304a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="92" rx="10" ry="7" fill="#11304a"/></svg><b>本我<small>冲动</small></b><p class="bub" id="b-id"></p></div>
+      <div class="who" data-w="sup"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="10" width="52" height="102" rx="24" fill="#e7f0f5"/><path d="M62 10a24 24 0 0 1 24 24v54a24 24 0 0 1-24 24z" fill="#c9dbe5"/><rect x="40" y="40" width="16" height="12" rx="2" fill="none" stroke="#11304a" stroke-width="3"/><rect x="64" y="40" width="16" height="12" rx="2" fill="none" stroke="#11304a" stroke-width="3"/><path d="M56 46h8" stroke="#11304a" stroke-width="3"/><path d="M40 32l14 4M80 32l-14 4" stroke="#11304a" stroke-width="3" stroke-linecap="round"/><path d="M50 70h20" stroke="#11304a" stroke-width="3" stroke-linecap="round"/><path d="M88 62l24-34" stroke="#b07a4a" stroke-width="5" stroke-linecap="round"/></svg><b>超我<small>规矩</small></b><p class="bub" id="b-sup"></p></div>
+      <div class="who" data-w="ego"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="68" r="44" fill="#5eaccb"/><circle cx="54" cy="64" r="39" fill="#7fc3dc"/><path d="M40 64q6-6 12 0M68 64q6-6 12 0" fill="none" stroke="#11304a" stroke-width="3" stroke-linecap="round"/><path d="M46 82q14 10 28 0" fill="none" stroke="#11304a" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="78" r="5" fill="#ff9c84" opacity=".7"/><circle cx="82" cy="78" r="5" fill="#ff9c84" opacity=".7"/></svg><b>自我<small>协调</small></b><p class="bub" id="b-ego"></p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dk" id="defense" data-depth="85" data-zone="防御机制" style="--a:var(--s2);--b:var(--s3)"><div class="wrap">
+  <h2>防御机制：心灵自带的保护壳</h2>
+  <p class="lead">面对太痛的感受，自我会不自觉地启动一些保护方式。弗洛伊德提出这个概念，他的女儿安娜·弗洛伊德在 1936 年把它系统化。把鼠标放上去或点一下卡片，看它怎么“动”。</p>
+  <div class="grid3" id="dmGrid"></div>
+  <p class="note">防御机制不是缺点。一个被老师打的孩子没有别的办法保护自己，压抑和否认帮他撑过了那几年。只是长大后，有些当年救过你的方式，会开始让你付出代价。</p>
+</div></section>
+
+<section class="band dk" id="repeat" data-depth="125" data-zone="重复与修通" style="--a:var(--s3);--b:var(--s4)"><div class="wrap">
+  <h2>强迫性重复与修通</h2>
+  <div class="loopw">
+    <div>
+      <div class="seg2"><button id="lRep" aria-pressed="true">强迫性重复</button><button id="lWt" aria-pressed="false">修通</button></div>
+      <div id="loopFig"><svg id="loopSvg" role="img" aria-label="循环与螺旋示意图"></svg></div>
+    </div>
+    <div>
+      <p>弗洛伊德注意到一个奇怪的现象：病人常常想不起最痛的经历，却会在生活里一遍遍把它“演”出来。他在 1914 年的《回忆、重复与修通》里写道：病人不是在回忆，而是在重复，自己却不知道。</p>
+      <p>1920 年，他把这叫作<b>强迫性重复</b>：心灵会一次次回到让它受伤的地方，好像想把那件事重新处理一遍。</p>
+      <p id="loopCap"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dk" id="transfer" data-depth="165" data-zone="移情与认同" style="--a:var(--s4);--b:var(--s5)"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>移情与认同：在别人身上看见过去</h2>
+      <p><b>移情</b>：我们会把对过去重要人物的感受，不自觉地带到眼前的人身上。被老师严厉对待过的人，面对上司、长辈，甚至新闻里的老师，可能感到超出当下情境的紧张或愤怒，因为在心里，两个人的影子叠在了一起。</p>
+      <p>来访者也会对咨询师产生移情。精神分析把这当作最好的材料：在一段安全的关系里看见旧的模式，然后有机会改写它。</p>
+      <p><b>认同</b>：把别人的经历当成自己的来体验。看到被欺负的孩子会心痛，常常是因为在他们身上认出了当年的自己。</p>
+    </div>
+    <div class="panel trfig">
+      <svg viewBox="0 0 300 220" aria-hidden="true">
+        <g id="trPast">
+          <rect x="40" y="20" width="220" height="118" rx="4" fill="#1f3b33" stroke="#6b5440" stroke-width="6"/>
+          <path d="M62 50h56M62 70h86M62 90h40" stroke="#eaf5fa" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+          <path d="M116 214Q116 128 150 120Q184 128 184 214Z" fill="#c4583f"/>
+          <circle cx="150" cy="96" r="21" fill="#c4583f"/>
+          <path d="M178 140L214 98" stroke="#c4583f" stroke-width="14" stroke-linecap="round"/>
+          <path d="M214 98L236 58" stroke="#e0c08a" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g id="trNow">
+          <path d="M114 214Q114 132 150 124Q186 132 186 214Z" fill="#e7f0f5"/>
+          <circle cx="150" cy="98" r="21" fill="#e7f0f5"/>
+          <path d="M138 130L150 162L162 130" stroke="#276f94" stroke-width="3" fill="none"/>
+          <rect x="144" y="162" width="12" height="16" rx="2" fill="#276f94"/>
+        </g>
+      </svg>
+      <input type="range" id="tr" min="0" max="100" value="55" aria-label="从眼前的人滑向当年的老师">
+      <div class="trl"><span>眼前的人</span><span>当年的老师</span></div>
+      <p id="trCap"></p>
+    </div>
+  </div>
+  <div class="verdict">
+    <h2>它对吗？</h2>
+    <div class="cols">
+      <div class="panel"><h3>被质疑的</h3><ul>
+        <li>很多理论难以检验，哲学家波普尔批评它“怎么解释都说得通”。</li>
+        <li>俄狄浦斯情结等具体学说缺少实证支持。</li>
+        <li>后来一些疗法过度“挖掘被压抑的记忆”，在 20 世纪 90 年代引发了虚假记忆的争议。</li>
+      </ul></div>
+      <div class="panel"><h3>留下来的</h3><ul>
+        <li>大量心理活动在意识之外自动发生，这被现代认知科学证实。</li>
+        <li>早年关系塑造成年后的情感模式，依恋研究提供了大量证据。</li>
+        <li>心理动力学治疗有研究支持疗效，且效果在结束后往往还能持续（Shedler，2010）。</li>
+      </ul></div>
+    </div>
+    <p class="mute" style="margin-top:18px">所以，最好把它当作一种看自己的眼光，而不是唯一的真理。接下来，我们就用这副眼光，看看你的故事。</p>
+  </div>
+</div></section>
+
+<!-- ============ 第二部分 结合你 ============ -->
+<section class="scene" id="you" data-depth="200" data-zone="海底">
+  <div class="scene-text">
+    <div class="part"><b>结合你</b><span>第二部分：你的潜水日志</span></div>
+    <h2>海底的那间教室</h2>
+    <p class="lead">从农村的教室，到镇上、县城，再到高中。下面是你一路潜过的深度，以及用前面的理论可以怎样理解每一段。这是一种理解，不是诊断；哪里不像你，就放下它。</p>
+  </div>
+  <div id="seaFig"><svg id="sea" role="img" aria-label="海底：一束光照在一套沉在沙里的课桌椅和倾斜的黑板上"></svg></div>
+</section>
+
+<section class="band dk" id="life" data-depth="220" data-zone="你的潜水日志" style="--a:var(--s7);--b:var(--s7)"><div class="wrap">
+  <h2>你一路潜过的深度</h2>
+  <p class="lead">横轴是你长大的路，纵轴是那段日子有多深、多暗。点一个点，或者用下面的按钮，一段一段看。</p>
+  <div id="lifeFig"><svg id="lifeSvg" role="img" aria-label="人生水深图：一二年级很浅，三年级最深，初一、初三、高中又沉下去，到现在回到接近水面"></svg></div>
+  <div class="ltabs" id="lTabs" role="tablist" aria-label="人生阶段"></div>
+  <article class="lcard panel" id="lCard" aria-live="polite">
+    <header class="lhead">
+      <div><span class="lk" id="lK"></span><h3 id="lT"></h3></div>
+      <span class="ldep" id="lD"></span>
+    </header>
+    <div class="lgrid">
+      <div class="lf"><h4>发生了什么</h4><p id="lWhat"></p></div>
+      <div class="lf"><h4>用理论看</h4><p id="lTheory"></p><div id="lGo"></div></div>
+    </div>
+    <div class="lsay"><h4>现在的你，可以对那时的自己说</h4><p id="lSay"></p></div>
+    <div class="row lnav"><button class="btn" id="lPrev">← 上一段</button><button class="btn solid" id="lNext">下一段 →</button></div>
+  </article>
+</div></section>
+
+<section class="band dk" id="code" data-depth="200" data-zone="重构" style="--a:var(--s7);--b:var(--s6)"><div class="wrap">
+  <h2>重构：那些被写进你心里的代码</h2>
+  <div class="two" style="align-items:start">
+    <div>
+      <p class="lead">弗洛伊德说，孩子会把大人的声音吸收进来，变成自己的超我。换成你熟悉的话：有些“代码”不是你写的，是当年那些大人硬编码进来的。它们一直在后台运行。</p>
+      <p class="mute">每一行红色波浪线都是一个 bug。点“重构”，把它改成长大后的你认可的版本。改一次不会马上生效，但每改一次，新的写法就更牢一点。这就是“修通”。</p>
+    </div>
+    <aside class="panel">
+      <h3>一句话</h3>
+      <p class="sum">你心里有一个在讲台前被羞辱、被打了也不敢说的孩子。他不懦弱，他只是身边没有一个可靠的大人。现在，你就是那个大人了。</p>
+    </aside>
+  </div>
+  <div class="ide" id="ide">
+    <div class="ibar"><i></i><i></i><i></i><span class="itab">Me.cs</span><span class="ipath">src / 内心 / 超我</span></div>
+    <div class="ibody" id="iBody"></div>
+    <div class="iout" id="iOut" aria-live="polite"></div>
+  </div>
+  <div class="row" style="margin-top:16px"><a class="btn solid" href="#heal">开始上浮 ↑</a><button class="btn" id="iReset">撤销全部，重新来一次</button></div>
+</div></section>
+
+<!-- ============ 第三部分 上浮 ============ -->
+<section class="band dk" id="heal" data-depth="170" data-zone="第一站：安全" style="--a:var(--s6);--b:#0b2a40"><div class="wrap">
+  <div class="part"><b>上浮</b><span>第三部分：怎样走出来</span></div>
+  <h2>从海底回到水面</h2>
+  <p class="lead">精神科医生朱迪斯·赫尔曼在《创伤与复原》里，把康复分成三站。它们不是直线，会来回往复，这很正常。“走出来”不是把这些事忘掉，而是有一天想起它们时，你还站在现在。</p>
+  <div class="stops">
+    <div><b>安全</b>先让现在的你站稳</div>
+    <div><b>回顾与哀悼</b>有人陪着，回到那段记忆</div>
+    <div><b>重新联结</b>回到人群和生活里</div>
+  </div>
+  <h3 class="stage-h">第一站：安全</h3>
+  <ul class="lst">
+    <li><b>先确认一件事：那不是你的错。</b>1986 年的《义务教育法》、1991 年的《未成年人保护法》就已经禁止体罚学生、侮辱学生人格。讲台前的那一次、初一的那些耳光，在当时就是错的，也是违法的。</li>
+    <li><b>“为什么不反抗”，可以换个问法。</b>不是“我为什么那么懦弱”，而是“一个孩子身边，为什么没有一个可以求助的大人”。</li>
+    <li><b>少刷同类新闻。</b>知道世界上有这些事就够了，不必一遍遍重新回到那间教室。刷到了，可以划走。</li>
+    <li><b>把觉补回来。</b>高中那几年，你每天从 6 点 10 分撑到 9 点 50 分。现在的你，值得好好睡觉、好好吃饭。</li>
+    <li><b>被触发时，先回到此刻。</b>试试下面两个练习。</li>
+  </ul>
+  <div class="tools">
+    <div class="tool panel">
+      <h4>5-4-3-2-1 着陆练习</h4>
+      <p class="small mute" style="margin:0">回忆把你拉走时，用感官把自己带回现在。</p>
+      <div class="dots" id="gDots"></div>
+      <div class="gstep"><div class="gnum" id="gNum">5</div><p id="gText"></p></div>
+      <div class="row"><button class="btn" id="gPrev">上一步</button><button class="btn solid" id="gNext">下一步</button></div>
+    </div>
+    <div class="tool panel">
+      <h4>慢呼吸：吸气 4 秒，呼气 6 秒</h4>
+      <p class="small mute" style="margin:0">呼气比吸气长，身体会慢慢从“警报”里退出来。跟着气泡做几轮。</p>
+      <div class="breath"><div class="orb" id="orb"></div><div class="blabel" id="bLabel">准备好了吗</div></div>
+      <div class="row"><button class="btn solid" id="bBtn">开始</button><span class="small mute" id="bCount"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dk" id="heal2" data-depth="100" data-zone="第二站：回顾" style="--a:#0b2a40;--b:#15506e"><div class="wrap">
+  <h3 class="stage-h" style="margin-top:0">第二站：回顾与哀悼</h3>
+  <p style="max-width:46em">这一站最好有专业的人陪着。你经历的不是一件事，而是一串：小学的体罚和羞辱、初中的耳光和嘲讽、高中的高压和不被相信。这样的经历，值得一位懂童年创伤的咨询师陪你慢慢整理。常见的方法有：</p>
+  <div style="overflow-x:auto"><table class="stack">
+    <thead><tr><th>方法</th><th>它在做什么</th><th>适合</th></tr></thead>
+    <tbody>
+      <tr><td data-l="方法">创伤聚焦认知行为疗法</td><td data-l="做什么">找出受伤后形成的想法，比如“是我懦弱”“大人都不可信”，并按安全的节奏逐步面对记忆。上面的“重构”，就是它的思路</td><td data-l="适合">世界卫生组织、美国心理学会等指南推荐的一线方法</td></tr>
+      <tr><td data-l="方法">EMDR 眼动脱敏与再加工</td><td data-l="做什么">回想记忆的同时做双侧刺激（如眼动），帮记忆被重新“归档”，降低它的情绪强度</td><td data-l="适合">同样被世卫组织推荐；不需要把讲台前那一幕反复讲很多遍</td></tr>
+      <tr><td data-l="方法">心理动力学治疗</td><td data-l="做什么">精神分析的现代版：探索这些经历怎样影响今天的你，怎样看权威、怎样看自己的身体和价值</td><td data-l="适合">想深入理解自己，处理长期的关系和情绪模式</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small mute">第一次见咨询师时可以直接问：您有处理童年创伤的经验吗？用什么方法？你前面写下的那段经历，几乎可以原样讲给咨询师听。觉得不合适，换一位是完全正常的。</p>
+  <h3 class="stage-h" style="font-size:26px">写一封漂流瓶里的信</h3>
+  <p style="max-width:46em">心理学家彭尼贝克发现：连续三四天、每天花 15 到 20 分钟，写下一段痛苦经历最深的想法和感受，对身心都有帮助。不用管文笔，也不用给任何人看。先选一个收信人：</p>
+  <div class="row" id="lTo" role="group" aria-label="收信人"></div>
+  <div class="letter">
+    <textarea id="letter" placeholder="写给三年级的自己……"></textarea>
+    <svg class="bottle" id="bottle" viewBox="0 0 60 120" aria-hidden="true"><rect x="22" y="2" width="16" height="12" rx="2" fill="#b07a4a"/><path d="M24 14h12v16c10 6 14 14 14 26v52a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V56c0-12 4-20 14-26z" fill="rgba(200,235,245,.35)" stroke="#eaf5fa" stroke-width="2"/><rect x="19" y="58" width="22" height="40" rx="3" fill="#fffaf2" transform="rotate(-8 30 78)"/></svg>
+  </div>
+  <div class="row"><button class="btn" id="lStart">给我一个开头</button><button class="btn" id="lCopy">复制</button><button class="btn solid" id="lSend">装进漂流瓶</button><button class="btn" id="lBack" hidden>把信拿回来</button></div>
+  <p class="small mute" id="lMsg" style="margin-top:10px">你写的字只在这个页面里，不会被保存或上传。</p>
+</div></section>
+
+<section class="band dk" id="heal3" data-depth="30" data-zone="第三站：联结" style="--a:#15506e;--b:var(--s0);padding-bottom:clamp(110px,12vw,150px)"><div class="wrap">
+  <h3 class="stage-h" style="margin-top:0">第三站：重新联结</h3>
+  <div class="two" style="align-items:start">
+    <ul class="lst">
+      <li><b>找回战友。</b>你说只怀念高中同学。挑一两个，发条消息，约着吃顿饭、打一局游戏。不用聊过去，在一起就够了。</li>
+      <li><b>把热爱继续下去。</b>写代码、做游戏，是你从应试教育手里抢回来的东西。也许有一天，你会做一款关于“被看见”的游戏。弗洛伊德把这叫作“升华”。</li>
+      <li><b>做那个站出来的大人。</b>你看到学生被欺负会心痛。等你准备好，可以在身边做一个看到不对会出声的人。不用当英雄，先照顾好自己，就已经是在保护当年那个孩子。</li>
+    </ul>
+    <div>
+      <h3>你的存档点</h3>
+      <p class="small mute" style="margin-top:0">做游戏的人都知道存档点：失败了，可以从这里重新开始。伤害是真的，这些也是真的。点亮它们。</p>
+      <div class="saves" id="saves"></div>
+      <p class="svmsg" id="svMsg" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="warn">
+    <h3>这些情况，请尽快找专业帮助</h3>
+    <ul>
+      <li>闪回或噩梦反复出现，睡不好</li>
+      <li>刻意回避和学校、老师有关的一切，或一碰到就情绪失控</li>
+      <li>持续两周以上情绪低落、烦躁，影响工作和关系</li>
+      <li>出现伤害自己的念头：请立刻拨打下方热线，或去医院急诊</li>
+    </ul>
+  </div>
+  </div>
+  <div class="surf" aria-hidden="true"><svg viewBox="0 0 2400 70" preserveAspectRatio="none"><path d="M0 34Q150 8 300 34T600 34T900 34T1200 34T1500 34T1800 34T2100 34T2400 34V70H0Z" fill="#fbe2d3"/></svg></div>
+</section>
+
+<section class="band" id="help" data-depth="0" data-zone="回到水面" style="--a:var(--dawn);--b:var(--dawn2)"><div class="wrap">
+  <h2>回到水面：可以找谁</h2>
+  <div class="help">
+    <div class="hb"><b class="n">12356</b><p>中国大陆全国统一心理援助热线</p><p class="small">紧急情况：110 / 120</p></div>
+    <div class="hb"><b class="n">0120-279-338</b><p>日本「よりそいホットライン」，24 小时免费</p><p class="small">紧急情况：110 / 119</p></div>
+    <div class="hb"><h3>找咨询师</h3><p style="margin:0">医院的精神心理科或当地精神卫生中心；公司的员工援助计划（EAP）常有免费咨询次数，可以问问人事。</p></div>
+  </div>
+  <p class="small">热线信息请以当地最新公布为准。</p>
+  <h2 style="margin-top:52px">想继续读下去</h2>
+  <ul class="books">
+    <li><b>《精神分析引论》</b> 弗洛伊德<br>他写给普通听众的讲座，比《梦的解析》好读得多。</li>
+    <li><b>《创伤与复原》</b> 朱迪斯·赫尔曼<br>理解创伤和康复三阶段的经典。</li>
+    <li><b>《蛤蟆先生去看心理医生》</b> 罗伯特·戴博德<br>用童话讲一段完整的咨询过程，温和易读。</li>
+    <li><b>《也许你该找个人聊聊》</b> 洛莉·戈特利布<br>一位咨询师的自述，看看咨询室里真实的样子。</li>
+    <li><b>《身体从未忘记》</b> 贝塞尔·范德考克<br>创伤如何留在身体里，以及身体如何帮助疗愈。</li>
+  </ul>
+</div></section>
+<footer>本页用于科普和自助参考，不能代替专业的诊断和治疗。你值得被认真倾听。　<a href="#top" style="color:var(--s0)">回到海面上的冰山 ↑</a></footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

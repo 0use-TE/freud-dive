@@ -1,0 +1,15 @@
+{
+  "name": "freud-dive",
+  "version": "1.0.0",
+  "description": "潜入水面之下：弗洛伊德精神分析入门，一次“下潜—海底—上浮”的交互式网页",
+  "type": "module",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
