@@ -419,7 +419,7 @@ function mark(){
 }
 function show(i,instant){
   cur=(i+L.length)%L.length;const s=L[cur];
-  $$('button',tabs).forEach((b,k)=>{b.setAttribute('aria-selected',k===cur);if(k===cur)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+  $$('button',tabs).forEach((b,k)=>{b.setAttribute('aria-selected',k===cur);if(k===cur&&!instant){const tr=tabs.getBoundingClientRect(),br=b.getBoundingClientRect();tabs.scrollTo({left:tabs.scrollLeft+br.left-tr.left-(tr.width-br.width)/2,behavior:RM?'auto':'smooth'})}});
   mark();
   const fill=()=>{
     $('#lK').textContent=s.k+(s.w?' · '+s.w:'');$('#lT').textContent=s.t;$('#lD').textContent=`水深 ${s.d} m`;
